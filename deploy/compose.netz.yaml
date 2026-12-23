@@ -1,0 +1,10 @@
+# Gemeinsames Netz mit dem vorhandenen Traefik
+services:
+  app:
+    labels:
+      traefik.docker.network: ${PROXY_NETWORK:?fehlt in deploy/.env}
+    networks: [default, proxy]
+networks:
+  proxy:
+    name: ${PROXY_NETWORK}
+    external: true

@@ -1,0 +1,11 @@
+# Hängt die App an einen Traefik, der schon auf dem Server läuft
+services:
+  app:
+    labels:
+      traefik.enable: 'true'
+      traefik.http.routers.buendel.rule: Host(`${DOMAIN:?fehlt in deploy/.env}`)
+      traefik.http.routers.buendel.entrypoints: ${TRAEFIK_ENTRYPOINT:?fehlt in deploy/.env}
+      traefik.http.routers.buendel.tls: 'true'
+      traefik.http.routers.buendel.tls.certresolver: ${TRAEFIK_RESOLVER:?fehlt in deploy/.env}
+      traefik.http.routers.buendel.service: buendel
+      traefik.http.services.buendel.loadbalancer.server.port: '8787'

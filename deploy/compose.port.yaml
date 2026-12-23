@@ -1,0 +1,4 @@
+# Nur auf dem Server selbst erreichbar, für einen vorhandenen Webserver davor
+services:
+  app:
+    ports: ['127.0.0.1:${APP_PORT:?fehlt in deploy/.env}:8787']

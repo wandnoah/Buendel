@@ -1,0 +1,21 @@
+# Welche weiteren Dateien dazugehören, steht als COMPOSE_FILE in .env. install.sh wählt sie aus.
+name: buendel
+services:
+  app:
+    build: ..
+    env_file: .env
+    environment:
+      VAULT_DIR: /vault
+    volumes:
+      - data:/data
+      # Obsidian-Vault, für die App nur lesbar
+      - ${VAULT_PATH:-./vault}:/vault:ro
+    restart: unless-stopped
+    # Wird der Speicher knapp, trifft es diese App und nicht ihre Nachbarn auf dem Server
+    mem_limit: 768m
+    memswap_limit: 768m
+    oom_score_adj: 500
+    logging:
+      options: { max-size: 10m, max-file: '3' }
+volumes:
+  data:

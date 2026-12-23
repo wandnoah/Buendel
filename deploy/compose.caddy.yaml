@@ -1,0 +1,16 @@
+# Eigener Webserver mit HTTPS, wenn die Ports 80 und 443 frei sind
+services:
+  caddy:
+    image: caddy:2
+    environment:
+      DOMAIN: ${DOMAIN:?fehlt in deploy/.env}
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on: [app]
+    restart: unless-stopped
+    logging:
+      options: { max-size: 10m, max-file: '3' }
+volumes:
+  caddy:

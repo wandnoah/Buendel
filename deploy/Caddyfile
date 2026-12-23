@@ -1,0 +1,9 @@
+{$DOMAIN} {
+	encode {
+		match header Content-Type text/* application/javascript* application/manifest+json* image/svg+xml*
+	}
+	reverse_proxy app:8787 {
+		# Der Ereignisstrom muss jede Zeile sofort durchlassen
+		flush_interval -1
+	}
+}
